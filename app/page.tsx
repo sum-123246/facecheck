@@ -1,113 +1,120 @@
-import Image from 'next/image'
+'use client';
 
-export default function Home() {
+import Link from 'next/link';
+
+export default function HomePage() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-between p-24">
-      <div className="z-10 max-w-5xl w-full items-center justify-between font-mono text-sm lg:flex">
-        <p className="fixed left-0 top-0 flex w-full justify-center border-b border-gray-300 bg-gradient-to-b from-zinc-200 pb-6 pt-8 backdrop-blur-2xl dark:border-neutral-800 dark:bg-zinc-800/30 dark:from-inherit lg:static lg:w-auto  lg:rounded-xl lg:border lg:bg-gray-200 lg:p-4 lg:dark:bg-zinc-800/30">
-          Get started by editing&nbsp;
-          <code className="font-mono font-bold">app/page.tsx</code>
-        </p>
-        <div className="fixed bottom-0 left-0 flex h-48 w-full items-end justify-center bg-gradient-to-t from-white via-white dark:from-black dark:via-black lg:static lg:h-auto lg:w-auto lg:bg-none">
-          <a
-            className="pointer-events-none flex place-items-center gap-2 p-8 lg:pointer-events-auto lg:p-0"
-            href="https://vercel.com?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            By{' '}
-            <Image
-              src="/vercel.svg"
-              alt="Vercel Logo"
-              className="dark:invert"
-              width={100}
-              height={24}
-              priority
-            />
-          </a>
+    <div style={{ minHeight: '100vh', backgroundColor: '#111827', display: 'flex', flexDirection: 'column' }}>
+      {/* Navigation Bar */}
+      <nav style={{ backgroundColor: '#ffffff', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)', padding: '16px 32px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        
+        {/* Logo and App Title Container */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <img 
+            src="/logo.png.jpeg" 
+            alt="FaceCheck Logo" 
+            style={{ height: '40px', width: '40px', borderRadius: '8px', objectFit: 'cover' }} 
+            onError={(e) => {
+              (e.target as HTMLElement).style.display = 'none';
+            }}
+          />
+          <h1 style={{ fontSize: '1.35rem', fontWeight: 'bold', color: '#2196D2', margin: 0, letterSpacing: '-0.5px' }}>
+            FaceCheck
+          </h1>
         </div>
+
+        {/* Nav Links */}
+        <div style={{ display: 'flex', gap: '28px', alignItems: 'center' }}>
+          <Link href="/" style={{ color: '#2196D2', textDecoration: 'none', fontWeight: 'bold', fontSize: '15px' }}>
+            Home
+          </Link>
+          <Link href="/register-intern" style={{ color: '#4B5563', textDecoration: 'none', fontWeight: 500, fontSize: '15px' }}>
+            Register Intern
+          </Link>
+          <Link href="/dashboard" style={{ color: '#4B5563', textDecoration: 'none', fontWeight: 500, fontSize: '15px' }}>
+            Dashboard
+          </Link>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <div style={{ flexGrow: 1, padding: '48px 24px', maxWidth: '1000px', margin: '0 auto', width: '100%', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '32px' }}>
+        
+        {/* Top Intro Banner with Increased Big Logo Size */}
+        <div style={{ backgroundColor: '#F3F4F6', borderRadius: '16px', padding: '48px 32px', textAlign: 'center', boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.2)', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+          
+          {/* Large Header Logo Display */}
+          <div style={{ marginBottom: '22px' }}>
+            <img 
+              src="/logo.png.jpeg" 
+              alt="FaceCheck Header Logo" 
+              style={{ height: '200px', width: '200px', borderRadius: '24px', objectFit: 'cover', boxShadow: '0 10px 25px rgba(0, 0, 0, 0.15)', border: '3px solid #ffffff' }} 
+              onError={(e) => {
+                (e.target as HTMLElement).style.display = 'none';
+              }}
+            />
+          </div>
+
+          <h2 style={{ fontSize: '2.25rem', fontWeight: 'bold', color: '#111827', marginBottom: '16px' }}>
+            Automated Presence & <span style={{ color: '#2196D2' }}>Facial Recognition</span>
+          </h2>
+          <p style={{ fontSize: '1.05rem', color: '#4B5563', maxWidth: '650px', margin: '0 auto 28px auto', lineHeight: '1.6' }}>
+            FaceCheck streamlines intern tracking by combining advanced facial identification with real-time analytics, eliminating manual attendance friction.
+          </p>
+          <div style={{ display: 'flex', justifyContent: 'center', gap: '16px' }}>
+            <Link
+              href="/register-intern"
+              style={{ backgroundColor: '#2196D2', color: '#ffffff', padding: '12px 28px', borderRadius: '8px', textDecoration: 'none', fontWeight: 'bold', fontSize: '14px', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1)' }}
+            >
+              Register Intern
+            </Link>
+            <Link
+              href="/dashboard"
+              style={{ backgroundColor: '#1FAE79', color: '#ffffff', padding: '12px 28px', borderRadius: '8px', textDecoration: 'none', fontWeight: 'bold', fontSize: '14px', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1)' }}
+            >
+              View Dashboard
+            </Link>
+          </div>
+        </div>
+
+        {/* System Overview / Documentary Section */}
+        <div style={{ backgroundColor: '#1F2937', borderRadius: '16px', padding: '32px', border: '1px solid #374151' }}>
+          <h3 style={{ fontSize: '1.25rem', fontWeight: 'bold', color: '#ffffff', marginBottom: '12px', textAlign: 'center' }}>
+            System Overview: What is Facial Recognition Technology?
+          </h3>
+          <p style={{ fontSize: '13.5px', color: '#9CA3AF', lineHeight: '1.6', margin: '0 0 20px 0', textAlign: 'justify' }}>
+            Facial recognition is an advanced biometric technology capable of uniquely identifying or verifying a person by analyzing patterns based on facial textures and shapes. In the context of <strong>FaceCheck</strong>, the system maps facial features during the intern onboarding phase, transforming visual geometry into secure verification profiles. This automated architecture replaces error-prone manual sign-in sheets, guarantees accurate presence validation, and establishes high-security tracking standards for institutional management.
+          </p>
+
+          {/* Feature Cards Grid */}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '20px', marginTop: '24px' }}>
+            
+            {/* Feature Card 1 */}
+            <div style={{ backgroundColor: '#111827', borderRadius: '12px', padding: '24px', border: '1px solid #374151', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              <div style={{ width: '36px', height: '36px', borderRadius: '8px', backgroundColor: 'rgba(33, 150, 210, 0.15)', color: '#2196D2', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', fontSize: '16px' }}>
+                01
+              </div>
+              <h4 style={{ fontSize: '15px', fontWeight: 'bold', color: '#ffffff', margin: 0 }}>Facial Enrollment</h4>
+              <p style={{ fontSize: '13px', color: '#9CA3AF', margin: 0, lineHeight: '1.5' }}>
+                Captures biometric alignment frames during intern onboarding to establish unique verification profiles.
+              </p>
+            </div>
+
+            {/* Feature Card 2 */}
+            <div style={{ backgroundColor: '#111827', borderRadius: '12px', padding: '24px', border: '1px solid #374151', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              <div style={{ width: '36px', height: '36px', borderRadius: '8px', backgroundColor: 'rgba(31, 174, 121, 0.15)', color: '#1FAE79', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', fontSize: '16px' }}>
+                02
+              </div>
+              <h4 style={{ fontSize: '15px', fontWeight: 'bold', color: '#ffffff', margin: 0 }}>Real-Time Analytics</h4>
+              <p style={{ fontSize: '13px', color: '#9CA3AF', margin: 0, lineHeight: '1.5' }}>
+                Monitors daily attendance logs, tracks historical trends, and instantly verifies active user presence.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
       </div>
-
-      <div className="relative flex place-items-center before:absolute before:h-[300px] before:w-[480px] before:-translate-x-1/2 before:rounded-full before:bg-gradient-radial before:from-white before:to-transparent before:blur-2xl before:content-[''] after:absolute after:-z-20 after:h-[180px] after:w-[240px] after:translate-x-1/3 after:bg-gradient-conic after:from-sky-200 after:via-blue-200 after:blur-2xl after:content-[''] before:dark:bg-gradient-to-br before:dark:from-transparent before:dark:to-blue-700 before:dark:opacity-10 after:dark:from-sky-900 after:dark:via-[#0141ff] after:dark:opacity-40 before:lg:h-[360px] z-[-1]">
-        <Image
-          className="relative dark:drop-shadow-[0_0_0.3rem_#ffffff70] dark:invert"
-          src="/next.svg"
-          alt="Next.js Logo"
-          width={180}
-          height={37}
-          priority
-        />
-      </div>
-
-      <div className="mb-32 grid text-center lg:max-w-5xl lg:w-full lg:mb-0 lg:grid-cols-4 lg:text-left">
-        <a
-          href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className="group rounded-lg border border-transparent px-5 py-4 transition-colors hover:border-gray-300 hover:bg-gray-100 hover:dark:border-neutral-700 hover:dark:bg-neutral-800/30"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2 className={`mb-3 text-2xl font-semibold`}>
-            Docs{' '}
-            <span className="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transform-none">
-              -&gt;
-            </span>
-          </h2>
-          <p className={`m-0 max-w-[30ch] text-sm opacity-50`}>
-            Find in-depth information about Next.js features and API.
-          </p>
-        </a>
-
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          className="group rounded-lg border border-transparent px-5 py-4 transition-colors hover:border-gray-300 hover:bg-gray-100 hover:dark:border-neutral-700 hover:dark:bg-neutral-800/30"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2 className={`mb-3 text-2xl font-semibold`}>
-            Learn{' '}
-            <span className="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transform-none">
-              -&gt;
-            </span>
-          </h2>
-          <p className={`m-0 max-w-[30ch] text-sm opacity-50`}>
-            Learn about Next.js in an interactive course with&nbsp;quizzes!
-          </p>
-        </a>
-
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className="group rounded-lg border border-transparent px-5 py-4 transition-colors hover:border-gray-300 hover:bg-gray-100 hover:dark:border-neutral-700 hover:dark:bg-neutral-800/30"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2 className={`mb-3 text-2xl font-semibold`}>
-            Templates{' '}
-            <span className="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transform-none">
-              -&gt;
-            </span>
-          </h2>
-          <p className={`m-0 max-w-[30ch] text-sm opacity-50`}>
-            Explore the Next.js 13 playground.
-          </p>
-        </a>
-
-        <a
-          href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className="group rounded-lg border border-transparent px-5 py-4 transition-colors hover:border-gray-300 hover:bg-gray-100 hover:dark:border-neutral-700 hover:dark:bg-neutral-800/30"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2 className={`mb-3 text-2xl font-semibold`}>
-            Deploy{' '}
-            <span className="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transform-none">
-              -&gt;
-            </span>
-          </h2>
-          <p className={`m-0 max-w-[30ch] text-sm opacity-50`}>
-            Instantly deploy your Next.js site to a shareable URL with Vercel.
-          </p>
-        </a>
-      </div>
-    </main>
-  )
+    </div>
+  );
 }
