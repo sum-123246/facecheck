@@ -6,11 +6,48 @@ import Link from 'next/link';
 export default function RegisterInternPage() {
   const [successMessage, setSuccessMessage] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  // 1. Add state variables for your form inputs
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
+  const [role, setRole] = useState('intern');
+  const [domain, setDomain] = useState('software');
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Simulate successful registration for presentation/demo purposes
-    setSuccessMessage(true);
-    setTimeout(() => setSuccessMessage(false), 4000);
+
+    // 2. Map your actual state variables into the payload
+    const payload = {
+      firstName,
+      lastName,
+      role,
+      domain,
+      facialScanData: "sample_facial_data", // placeholder until webcam data is integrated
+    };
+
+    try {
+      // 3. Send the request to your backend API on port 8000
+      const response = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000'}/api/register`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || 'Registration failed');
+      }
+
+      // 4. Handle success
+      setSuccessMessage(true);
+      console.log('Successfully saved to backend:', result);
+
+    } catch (err) {
+      console.error('Error connecting to backend:', err);
+      alert('Failed to connect to backend server. Please try again.');
+    }
   };
 
   return (
@@ -76,6 +113,8 @@ export default function RegisterInternPage() {
               <input 
                 type="text" 
                 required
+                value={firstName}
+                onChange={(e) => setFirstName(e.target.value)}
                 placeholder="First name" 
                 style={{ padding: '10px 14px', borderRadius: '8px', border: '1px solid #D1D5DB', backgroundColor: '#ffffff', fontSize: '13.5px', outline: 'none' }} 
               />
@@ -85,24 +124,34 @@ export default function RegisterInternPage() {
               <input 
                 type="text" 
                 required
+                value={lastName}
+                onChange={(e) => setLastName(e.target.value)}
                 placeholder="Last name" 
                 style={{ padding: '10px 14px', borderRadius: '8px', border: '1px solid #D1D5DB', backgroundColor: '#ffffff', fontSize: '13.5px', outline: 'none' }} 
               />
             </div>
           </div>
 
-          {/* Form Fields Row 2 (Updated Roles and Domains) */}
+          {/* Form Fields Row 2 */}
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
               <label style={{ fontSize: '12.5px', fontWeight: 'bold', color: '#374151' }}>Role</label>
-              <select style={{ padding: '10px 14px', borderRadius: '8px', border: '1px solid #D1D5DB', backgroundColor: '#ffffff', fontSize: '13.5px', outline: 'none' }}>
+              <select 
+                value={role}
+                onChange={(e) => setRole(e.target.value)}
+                style={{ padding: '10px 14px', borderRadius: '8px', border: '1px solid #D1D5DB', backgroundColor: '#ffffff', fontSize: '13.5px', outline: 'none' }}
+              >
                 <option value="intern">Intern</option>
                 <option value="trainer">Trainer</option>
               </select>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
               <label style={{ fontSize: '12.5px', fontWeight: 'bold', color: '#374151' }}>Domain</label>
-              <select style={{ padding: '10px 14px', borderRadius: '8px', border: '1px solid #D1D5DB', backgroundColor: '#ffffff', fontSize: '13.5px', outline: 'none' }}>
+              <select 
+                value={domain}
+                onChange={(e) => setDomain(e.target.value)}
+                style={{ padding: '10px 14px', borderRadius: '8px', border: '1px solid #D1D5DB', backgroundColor: '#ffffff', fontSize: '13.5px', outline: 'none' }}
+              >
                 <option value="software">Software</option>
                 <option value="networking">Networking</option>
               </select>
